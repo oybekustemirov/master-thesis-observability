@@ -760,21 +760,23 @@ footer { margin-top:2.2rem; border-top:1px solid var(--rule-2); padding-top:.8re
 <!-- ═══════════════════════════════════════════════ 6. REFUTED ═══ -->
 <section class="box" id="refuted">
   <div class="kicker">"Create a new knowledge"</div>
-  <h2>6. Three predictions were made in advance and refuted</h2>
+  <h2>6. Three fault predictions were refuted; a fourth claim was retracted</h2>
   <p class="note">Of seven statements the fault matrix set out to test: three established, one
     supported with a stated statistical limit, <strong>three refuted</strong> — two of them
     contradicting this thesis's own predictions, made before any of it was built.</p>
   <div class="scroll-region" tabindex="0" role="region" aria-labelledby="refuted-caption">
     <table>
-      <caption id="refuted-caption">Predictions stated in advance of testing, and the observed result.</caption>
+      <caption id="refuted-caption">Predictions and claims stated in advance of testing, and the observed result. The first three are the refuted statements of the fault matrix; the last is a claim of the thesis's own analysis document, tested in clean runs.</caption>
       <thead><tr><th scope="col">Prediction (stated in advance)</th><th scope="col">Result</th></tr></thead>
       <tbody>
+        <tr><th scope="row">Two of three brokers down for 90s (F2) would separate the mechanisms: naive variants lose events, queue and outbox build a backlog</th>
+          <td><span class="pill bad">Refuted</span> — no mode lost anything (~81,000 transitions each)</td></tr>
         <tr><th scope="row">Purging every archive after 10 forced log switches (F4) would cause loss</th>
           <td><span class="pill bad">Refuted</span> — 0% loss observed</td></tr>
         <tr><th scope="row">Holding a transaction 240s past a 180s configured retention (F5) would discard it</th>
           <td><span class="pill bad">Refuted</span> — not discarded</td></tr>
         <tr><th scope="row">Relaying the outbox with Debezium (HYBRID) "cuts end-to-end latency" (own prior analysis)</th>
-          <td><span class="pill bad">Refuted</span> — arrives 25× later than AQ; benefit is DB protection, not speed</td></tr>
+          <td><span class="pill warn">Retracted</span> — arrives 25× later than AQ; benefit is DB protection, not speed</td></tr>
       </tbody>
     </table>
   </div>

@@ -31,3 +31,7 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Office lock files and local build deps ###
+~$*
+docs/thesis/build/node_modules/

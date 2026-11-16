@@ -65,14 +65,23 @@ choosing a different valuer or negotiating a turnaround.
 
 | Whose time | Hours | Share |
 |---|---|---|
-| **Bank queue — nobody touching the case** | 392 031 | **34.8 %** |
-| Waiting on the applicant | 289 785 | 25.7 % |
-| External party — valuation, notary, state systems | 267 001 | 23.7 % |
-| **Committee calendar** | 150 082 | **13.3 %** |
-| **Bank staff actually working** | **21 622** | **1.9 %** |
+| **Bank queue — nobody touching the case** | 404 917 | **35.5 %** |
+| Waiting on the applicant | 289 785 | 25.4 % |
+| External party — valuation, notary, state systems | 267 001 | 23.4 % |
+| **Committee calendar** | 150 082 | **13.2 %** |
+| **Bank staff actually working** | **22 022** | **1.9 %** |
 | Automated processing | 5 424 | 0.5 % |
 
 **1.9 % of the elapsed time in a credit application is anyone at the bank working on it.**
+
+> **Recomputed 2026-10-22 on one dataset version** (5 000 applications, 40 127 events, total
+> 1 139 232 h; identical via the API and direct SQL on `CREDIT_STAGE_EVENT`). The earlier figures
+> (queue 392 031 h / 34.8 %, staff 21 622 h) left the 453 rework (`QAYTARILDI`) events out of the
+> ownership split because they had no pickup time. After migration V19 gave them an actor and a
+> pickup, their 13 286 h divide into 12 886 h queue and 400 h staff work. Event timestamps and
+> durations are unchanged; only the queue/work split moved. Two events (ids 50251, 58645) have
+> completion equal to or 41 s before entry (generator noise, < 0.02 h).
+
 
 That single number reframes what an improvement programme should target. The remaining 98 % is
 waiting, and it divides into four kinds with four different remedies: capacity for the queue,
@@ -91,7 +100,7 @@ for the committee.
 | Ariza kiritish | HUMAN | 9.5 h | 0.28 h | 81 823 |
 | Sug'urta va notarius | EXTERNAL | — | 22.0 h | 62 637 |
 | Shartnoma imzolash | CUSTOMER | — | 8.9 h | 50 597 |
-| Qaytarilgan arizalar | HUMAN | — | 20.7 h | 13 287 |
+| Qaytarilgan arizalar | HUMAN | 19.8 h | 0.67 h | 13 287 |
 | Tashqi tekshiruv | AUTOMATED | — | 0.09 h | 5 351 |
 
 ---
@@ -107,7 +116,7 @@ factor of 3.1. But that spread is worth **two and a half hours**, while every ca
 average of **25.6 hours** before anyone opens it.
 
 > A tooling programme aimed at making underwriters faster is optimising the 1.9 %. Capacity and
-> queue policy are the 34.8 %.
+> queue policy are the 35.5 %.
 
 This is the kind of conclusion that only a queue/work decomposition can support. A report that
 said "underwriting takes 27.5 hours" would be true, would sound like a productivity problem, and

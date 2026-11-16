@@ -1,5 +1,13 @@
 # Next call with Kolbasin — walkthrough script
 
+> **Historical preparation, superseded after the 2026-09-28 meeting.** Read
+> [the 28 September meeting record](kolbasin-meeting-2026-09-28.md) before preparing
+> another call. In particular, the F5 claim below is outdated: the corrected F5R
+> result in `empirical_comparison_results.md` reports 0% loss. The advisor also
+> clarified that event-capture selection is the architecture contribution and
+> the synthetic credit workflow demonstrates how to identify business-process
+> bottlenecks.
+
 Prepared after the 2026-09-14 sync. His three asks, and where each is answered:
 
 1. "Present a fully functional interactive HTML UI/Dashboard on localhost, running inside
