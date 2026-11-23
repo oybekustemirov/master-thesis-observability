@@ -59,8 +59,10 @@ observability; fault injection; Oracle; transactional outbox.
 ---
 
 **Statement of authorship and publication (separate sheet).** I confirm that this master's thesis was
-carried out independently. Generative AI services were used as an auxiliary tool, and all results,
-conclusions and analysed data are my own [CONFIRM wording against the program's AI-disclosure policy]. I
-agree / do not agree [choose] to its publication in the open-access electronic archive.
+carried out independently. An AI coding assistant (Claude Code) was used as an auxiliary tool for
+implementation, experiment automation, analysis scripts and drafting of documents, including the text of
+this thesis. The problem definition, the experiment design, the decisions on what to measure and how to
+interpret it, and the conclusions are my own; I checked every result and the final text. I
+agree to its publication in the open-access electronic archive.
 
-Oybek Ustemirov      Date: ______________      Signature: ______________
+Oybek Ustemirov      Date: ___________   Signature: ___________

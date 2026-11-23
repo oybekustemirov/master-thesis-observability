@@ -88,6 +88,13 @@ performed; the bank queue is identified as a candidate for improvement, not as a
 Security risk was not measured separately. The final cost grade is a judgement made from measured
 components.
 
+**Approbation of the results.** The experimental part was carried out during an internship at EPAM
+(2 September – 23 October 2026). The results were reviewed by the technical mentor (Izzet Mustafayev) in
+September 2026 and presented to the scientific advisor (Viacheslav Kolbasin) on 28 September 2026; a
+recorded practical demonstration of the comparison and the credit-process dashboards was sent to the
+internship coordinators, the mentor and the advisor in October 2026; the comparison dashboard is publicly
+available on GitHub Pages; and a short paper based on Chapters 2 and 3 has been prepared for publication.
+
 **Structure of the thesis.** Chapter 1 reviews the literature and states the gap. Chapter 2 gives
 requirements, the four mechanisms, the system architecture and the experimental methodology.
 Chapter 3 reports the experimental results and the decision table. Chapter 4 applies the event log

@@ -207,7 +207,7 @@ function renderBlocks(md, opt = {}) {
         out.push(...figPara({ file: im.href, w, h: Math.round((w * h0) / w0), cap: unesc(im.text) }));
         continue;
       }
-      if (/^Table \d+(\.\d+)?\./.test(txt)) { out.push(new Paragraph({ style: "TableCaption", keepNext: true, children: inline(t.tokens, { size: TBL, bold: false }) })); continue; }
+      if (/^Table \d+(\.\d+)?\.\s/.test(txt)) { out.push(new Paragraph({ style: "TableCaption", keepNext: true, children: inline(t.tokens, { size: TBL, bold: false }) })); continue; }
       if (/^`?\s*queue time =/.test(txt)) { out.push(...codeBlock(txt)); continue; }
       out.push(bodyP(t.tokens));
       if (fig) out.push(...figPara(fig));
@@ -229,6 +229,17 @@ const H1 = (text) => new Paragraph({ style: "Heading1", children: [R(text.toUppe
 const H1np = (text) => new Paragraph({ style: "Heading1", children: [R(text.toUpperCase(), { bold: true })] });
 const center = (text, o = {}) => new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: o.after ?? 200 }, children: [R(text, { bold: o.bold, size: o.size || BODY })] });
 
+// Student and program details (as in the submitted first version, 2026-11-23)
+function detailsTable(head, rows) {
+  const w = [5900, 3171];
+  const cell = (t, i) => new TableCell({ width: { size: w[i], type: WidthType.DXA }, borders, verticalAlign: VerticalAlign.CENTER,
+    margins: { top: 50, bottom: 50, left: 80, right: 80 },
+    children: [new Paragraph({ alignment: AlignmentType.LEFT, spacing: { before: 0, after: 0, line: 240 }, children: [R(t)] })] });
+  return [new Paragraph({ keepNext: true, spacing: { before: 0, after: 120 }, children: [R(head)] }),
+    new Table({ width: { size: CONTENT_W, type: WidthType.DXA }, columnWidths: w, layout: TableLayoutType.FIXED,
+      rows: rows.map((r) => new TableRow({ cantSplit: true, children: r.map(cell) })) }),
+    new Paragraph({ spacing: { after: 240 }, children: [] })];
+}
 // Title page + task sheet
 const titlePage = [
   center("", { after: 1400 }),
@@ -243,6 +254,10 @@ const titlePage = [
   center("IT PARK UNIVERSITY", { bold: true, after: 60 }),
   center("November 2026", { after: 0 }),
   new Paragraph({ children: [new PageBreak()] }),
+  ...detailsTable("STUDENT DETAILS:", [["Student name", "Ustemirov, Oybek"], ["Enrolment year", "2025"], ["Planned year of graduation", "2026"]]),
+  ...detailsTable("PROGRAM DETAILS:", [["Program code and title", "70610401\u2014Software engineering"], ["Field of education", "Software engineering"],
+    ["Specialization", "Solution Architecture"], ["Program type", "University major (UP)"], ["Qualification level", "Master\u2019s (II)"],
+    ["Form of studies", "Distance education"], ["Program duration", "1.5 years"]]),
   center("TASK FOR THE MASTER\u2019S QUALIFICATION WORK", { bold: true, after: 400 }),
   new Paragraph({ style: "Body", children: [R("[FILL: task sheet on the university template (Appendix 2 of the regulation); issued and signed by the university. Insert here before submission.]", { highlight: "yellow" })] }),
 ];

@@ -61,8 +61,10 @@ xatoliklarni kiritish.
 ---
 
 **Mustaqillik va nashr to'g'risida bayonot (alohida varaq).** Ushbu magistrlik malakaviy ishi mustaqil
-bajarilganini tasdiqlayman. Generativ sun'iy intellekt xizmatlari yordamchi vosita sifatida ishlatilgan,
-barcha natijalar, xulosalar va tahlil qilingan ma'lumotlar o'zimniki [dastur AI-siyosatiga ko'ra
-matnni TASDIQLANG]. Ishni ochiq elektron arxivda e'lon qilishga roziman / rozi emasman [tanlang].
+bajarilganini tasdiqlayman. Sun'iy intellektga asoslangan dasturlash yordamchisi (Claude Code) yordamchi
+vosita sifatida dasturni amalga oshirish, tajribalarni avtomatlashtirish, tahlil skriptlari va hujjatlar,
+jumladan ushbu ish matni qoralamasini tayyorlashda ishlatilgan. Muammoning qo'yilishi, tajriba dizayni,
+nimani o'lchash va natijani qanday talqin qilish bo'yicha qarorlar hamda xulosalar o'zimniki; barcha natijalar
+va yakuniy matn men tomonimdan tekshirilgan. Ishni ochiq elektron arxivda e'lon qilishga roziman.
 
-Oybek Ustemirov      Sana: ______________      Imzo: ______________
+Oybek Ustemirov      Sana: ___________   Imzo: ___________
