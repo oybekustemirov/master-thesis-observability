@@ -1,0 +1,17 @@
+# Demo-only override for a laptop whose Docker VM has 8 GB of memory.
+# Not used by the thesis experiments; only the live defence demo (scripts/credit-demo.sh).
+#   docker compose -f docker/docker-compose.yml -f docker/demo-lowmem.yml up -d
+# Default Kafka heap is 1 GB per broker and Connect has no cap; on 8 GB, Connect was OOM-killed (exit 137).
+services:
+  kafka-1:
+    environment:
+      KAFKA_HEAP_OPTS: "-Xms384m -Xmx384m"
+  kafka-2:
+    environment:
+      KAFKA_HEAP_OPTS: "-Xms384m -Xmx384m"
+  kafka-3:
+    environment:
+      KAFKA_HEAP_OPTS: "-Xms384m -Xmx384m"
+  connect:
+    environment:
+      HEAP_OPTS: "-Xms256m -Xmx768m"

@@ -48,17 +48,27 @@ COMMIT;
 EXIT;
 EOSQL" || true
 
+# Portable port helpers: `ss` and `grep -P` exist on Linux/WSL only; macOS has lsof.
+port_pids() {
+  if command -v ss >/dev/null 2>&1; then
+    ss -ltnp 2>/dev/null | grep ":$1 " | grep -o 'pid=[0-9]*' | cut -d= -f2 | sort -u
+  else
+    lsof -nP -iTCP:"$1" -sTCP:LISTEN -t 2>/dev/null | sort -u
+  fi
+}
+port_open() { [[ -n "$(port_pids "$1")" ]]; }
+
 # ----------------------------------------------------------------- 2. app ----
 say "2/5  Ilova ishga tushirilmoqda (mode=$MODE)"
 # Wait until the port is ACTUALLY free rather than sleeping a fixed five seconds. A JVM that
 # takes longer than that to exit leaves two instances briefly alive, and two outbox relays
 # publish the same rows twice: the topic showed 18 messages for an application whose outbox held
 # 9 rows with 9 distinct event ids.
-PIDS=$(ss -ltnp 2>/dev/null | grep ":$PORT " | grep -oP 'pid=\K[0-9]+' | sort -u || true)
+PIDS=$(port_pids "$PORT" || true)
 if [[ -n "$PIDS" ]]; then
   kill $PIDS 2>/dev/null
   for i in $(seq 1 30); do
-    ss -ltn 2>/dev/null | grep -q ":$PORT " || break
+    port_open "$PORT" || break
     sleep 1
     [[ $i -eq 30 ]] && kill -9 $PIDS 2>/dev/null
   done
@@ -100,7 +110,12 @@ echo "     ariza kiritildi"
 # to 149 hours spanned only 42 — a timeline an auditor would rightly call nonsense.
 TOTAL_H=149
 CURSOR=$(( $(date -u +%s) - TOTAL_H * 3600 ))
-iso() { date -u -d "@$1" +%Y-%m-%dT%H:%M:%SZ; }
+# GNU date takes -d @epoch, BSD/macOS date takes -r epoch.
+if date -u -d @0 >/dev/null 2>&1; then
+  iso() { date -u -d "@$1" +%Y-%m-%dT%H:%M:%SZ; }
+else
+  iso() { date -u -r "$1" +%Y-%m-%dT%H:%M:%SZ; }
+fi
 
 # stage | hours the case spends IN it | hours before someone picks it up ("-" if nobody) |
 # actor | role. The pickup split belongs to the stage where a person acts, which is what makes
@@ -151,4 +166,4 @@ if [[ "$MODE" == HYBRID || "$MODE" == CDC ]]; then
 fi
 
 say "Ilova ishlab turibdi (port $PORT)."
-echo "  To'xtatish:  kill \$(ss -ltnp | grep :$PORT | grep -oP 'pid=\K[0-9]+')"
+echo "  To'xtatish:  kill \$(lsof -nP -iTCP:$PORT -sTCP:LISTEN -t)   # Linux: ss -ltnp | grep :$PORT"

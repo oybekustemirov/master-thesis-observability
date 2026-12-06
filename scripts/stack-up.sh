@@ -3,6 +3,11 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 COMPOSE="docker compose -f docker/docker-compose.yml"
+# Optional extra compose file, e.g. OBSV_COMPOSE_EXTRA=docker/demo-lowmem.yml for an 8 GB Docker VM (demo only).
+if [[ -n "${OBSV_COMPOSE_EXTRA:-}" ]]; then
+  [[ -f "$OBSV_COMPOSE_EXTRA" ]] || { echo "XATO: $OBSV_COMPOSE_EXTRA topilmadi" >&2; exit 1; }
+  COMPOSE="$COMPOSE -f $OBSV_COMPOSE_EXTRA"
+fi
 
 echo "==> Stack ko'tarilmoqda (birinchi marta Connect image quriladi)"
 $COMPOSE up -d --build
@@ -12,9 +17,9 @@ wait_healthy() {
   printf "    %s: " "$svc"
   while (( i < max )); do
     local st
-    st=$($COMPOSE ps --format json "$svc" 2>/dev/null | head -1 | grep -oP '"Health":"\K[^"]*' || echo "")
+    st=$($COMPOSE ps --format '{{.Health}}' "$svc" 2>/dev/null | head -1 || echo "")
     [[ "$st" == "healthy" ]] && { echo "healthy"; return 0; }
-    printf "."; sleep 5; ((i++))
+    printf "."; sleep 5; i=$((i+1))
   done
   echo " TIMEOUT"; return 1
 }
